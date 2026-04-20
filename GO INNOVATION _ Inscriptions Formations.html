@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://127.0.0.1:5000/ -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GO INNOVATION | Inscriptions Formations</title>
+    <meta name="description" content="GO INNOVATION - Plateforme professionnelle de gestion des inscriptions, formations, sessions et validations.">
+    <meta name="keywords" content="GO INNOVATION inscription, formations, validation inscription, gestion formation">
+    <meta property="og:title" content="GO INNOVATION - Plateforme Inscriptions">
+    <meta property="og:description" content="Plateforme professionnelle de gestion des inscriptions et formations.">
+    <meta property="og:url" content="http://127.0.0.1:5000/">
+    <link rel="canonical" href="http://127.0.0.1:5000/">
+    <link href="./GO INNOVATION _ Inscriptions Formations_files/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0b1220;
+            --primary: #1d4ed8;
+            --secondary: #475569;
+            --surface: #f1f5f9;
+        }
+        body { background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%, #eef2ff 100%); color: #0f172a; }
+        .brand-header { background: linear-gradient(135deg, #0b1220 0%, #172554 55%, #1d4ed8 100%); color: white; box-shadow: 0 10px 20px rgba(2,6,23,0.2); }
+        .hero-chip { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+        .panel { border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.08); border: 1px solid #e2e8f0; }
+        .role-tab.nav-link.active { font-weight: 700; color: #1d4ed8; border-top: 2px solid #1d4ed8; }
+        .kpi-card { border: none; border-radius: 12px; color: white; min-height: 112px; }
+        .kpi-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+        .kpi-violet { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+        .kpi-green { background: linear-gradient(135deg, #047857, #10b981); }
+        .kpi-orange { background: linear-gradient(135deg, #b45309, #f59e0b); }
+        .status-Validee { color: #166534; font-weight: 600; }
+        .status-Refusee { color: #b91c1c; font-weight: 600; }
+        .status-En-attente { color: #9a3412; font-weight: 600; }
+        .payment-paye { background: #ecfdf5; }
+        .payment-non-paye { background: #fef2f2; }
+        .tiny { font-size: 0.84rem; color: #475569; }
+    </style>
+</head>
+<body>
+<header class="brand-header py-4 mb-3">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h1 class="h2 fw-bold mb-1">GO INNOVATION</h1>
+                <p class="mb-0 text-light-emphasis">Plateforme centralisee de gestion des inscriptions, formations et sessions</p>
+            </div>
+            <div class="d-flex gap-2">
+                <span class="hero-chip">Inscription Web</span>
+                <span class="hero-chip">Validation Admin</span>
+                <span class="hero-chip">SQLite Persistante</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container pb-4">
+    
+        
+    
+
+    <div class="card panel mb-3">
+        <div class="card-header fw-bold">Authentification securisee</div>
+        <div class="card-body">
+            <div class="tiny mb-2">
+                Comptes demo: admin@goinnovation.local/admin123 | formateur@goinnovation.local/formateur123 |
+                apprenant@goinnovation.local/apprenant123
+            </div>
+            <form method="post" action="http://127.0.0.1:5000/login" class="row g-2 align-items-end mb-2">
+                <div class="col-md-2">
+                    <label class="form-label">Role</label>
+                    <select class="form-select" name="role">
+                        
+                            <option value="Admin">Admin</option>
+                        
+                            <option value="Formateur">Formateur</option>
+                        
+                            <option value="Apprenant">Apprenant</option>
+                        
+                    </select>
+                </div>
+                <div class="col-md-4"><label class="form-label">Email</label><input class="form-control" name="email" value="admin@goinnovation.local"></div>
+                <div class="col-md-3"><label class="form-label">Mot de passe</label><input type="password" class="form-control" name="password" value="admin123"></div>
+                <div class="col-md-3 d-flex gap-2"><button class="btn btn-primary w-100" type="submit">Se connecter</button></div>
+            </form>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+                <form method="post" action="http://127.0.0.1:5000/logout">
+                    <button class="btn btn-outline-secondary btn-sm">Se deconnecter</button>
+                </form>
+            </div>
+            
+                <div class="small text-muted">Non connecte</div>
+            
+            <hr>
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <h6>Mot de passe oublie</h6>
+                    <form method="post" action="http://127.0.0.1:5000/password/reset" class="row g-2">
+                        <div class="col-md-4">
+                            <select class="form-select" name="role" required="">
+                                <option>Admin</option>
+                                <option>Formateur</option>
+                                <option selected="">Apprenant</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4"><input class="form-control" name="email" placeholder="Email" required=""></div>
+                        <div class="col-md-4"><input class="form-control" name="new_password" placeholder="Nouveau mot de passe" required=""></div>
+                        <div class="col-12"><button class="btn btn-warning btn-sm">Reinitialiser</button></div>
+                    </form>
+                </div>
+                <div class="col-lg-6">
+                    <h6>Changer mot de passe</h6>
+                    <form method="post" action="http://127.0.0.1:5000/password/change" class="row g-2">
+                        <div class="col-md-4"><input type="password" class="form-control" name="current_password" placeholder="Actuel" required=""></div>
+                        <div class="col-md-4"><input type="password" class="form-control" name="new_password" placeholder="Nouveau" required=""></div>
+                        <div class="col-md-4"><input type="password" class="form-control" name="confirm_password" placeholder="Confirmation" required=""></div>
+                        <div class="col-12"><button class="btn btn-info btn-sm">Valider le changement</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs mb-3">
+        
+            <li class="nav-item">
+                <a class="nav-link role-tab active" href="http://127.0.0.1:5000/?role=Admin">Admin</a>
+            </li>
+        
+            <li class="nav-item">
+                <a class="nav-link role-tab " href="http://127.0.0.1:5000/?role=Formateur">Formateur</a>
+            </li>
+        
+            <li class="nav-item">
+                <a class="nav-link role-tab " href="http://127.0.0.1:5000/?role=Apprenant">Apprenant</a>
+            </li>
+        
+    </ul>
+
+    
+        <section class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0">Tableau de bord Administrateur</h5>
+                <a class="btn btn-outline-dark btn-sm" href="http://127.0.0.1:5000/admin/report/pdf">Exporter rapport PDF</a>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-3">
+                    <div class="card kpi-card kpi-blue">
+                        <div class="card-body">
+                            <div class="small text-white-50">Inscriptions totales</div>
+                            <div class="display-6 fw-bold">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card kpi-card kpi-violet">
+                        <div class="card-body">
+                            <div class="small text-white-50">Validation</div>
+                            <div class="display-6 fw-bold">0%</div>
+                            <div class="small">0 validees</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card kpi-card kpi-green">
+                        <div class="card-body">
+                            <div class="small text-white-50">Paiement</div>
+                            <div class="display-6 fw-bold">0%</div>
+                            <div class="small">0 payees</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card kpi-card kpi-orange">
+                        <div class="card-body">
+                            <div class="small text-white-50">Ressources</div>
+                            <div class="fw-bold">Users: 4</div>
+                            <div class="small">Formations: 3 | Sessions: 1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card panel mb-3">
+                <div class="card-header">Recherche et filtres des inscriptions</div>
+                <div class="card-body">
+                    <form method="get" action="http://127.0.0.1:5000/" class="row g-2 align-items-end">
+                        <input type="hidden" name="role" value="Admin">
+                        <div class="col-md-4"><label class="form-label">Recherche texte</label><input class="form-control" name="search" value="" placeholder="ID, nom, email, formation..."></div>
+                        <div class="col-md-2">
+                            <label class="form-label">Statut</label>
+                            <select class="form-select" name="status">
+                                <option value="">Tous</option>
+                                
+                                    <option value="En attente">En attente</option>
+                                
+                                    <option value="Validee">Validee</option>
+                                
+                                    <option value="Refusee">Refusee</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Paiement</label>
+                            <select class="form-select" name="payment">
+                                <option value="">Tous</option>
+                                
+                                    <option value="paye">paye</option>
+                                
+                                    <option value="non paye">non paye</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Formation</label>
+                            <select class="form-select" name="training">
+                                <option value="">Toutes</option>
+                                
+                                    <option value="formation digitales">formation digitales</option>
+                                
+                                    <option value="espace Co-working">espace Co-working</option>
+                                
+                                    <option value="bureaux privatisables">bureaux privatisables</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-md-1 d-grid"><button class="btn btn-primary">Filtrer</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card panel mb-3">
+                <div class="card-header">Gestion des utilisateurs</div>
+                <div class="card-body">
+                    <form method="post" action="http://127.0.0.1:5000/admin/users/create" class="row g-2 align-items-end">
+                        <div class="col-md-2"><label class="form-label">Role</label><select class="form-select" name="role"><option>Admin</option><option>Formateur</option><option selected="">Apprenant</option></select></div>
+                        <div class="col-md-4"><label class="form-label">Nom complet</label><input class="form-control" name="name" required=""></div>
+                        <div class="col-md-4"><label class="form-label">Email</label><input class="form-control" name="email" required=""></div>
+                        <div class="col-md-2"><button class="btn btn-primary w-100">Creer le compte</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card panel mb-3">
+                <div class="card-header">Gestion des formations</div>
+                <div class="card-body">
+                    <form method="post" action="http://127.0.0.1:5000/admin/trainings/save" class="row g-2 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label">Titre</label>
+                            <select class="form-select" name="title" id="training-title-select" onchange="syncDescriptions()">
+                                
+                                    <option value="formation digitales">formation digitales</option>
+                                
+                                    <option value="espace Co-working">espace Co-working</option>
+                                
+                                    <option value="bureaux privatisables">bureaux privatisables</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Description</label>
+                            <select class="form-select" name="description" id="training-description-select">
+                                
+                                    <option value="marketing digital">marketing digital</option>
+                                
+                                    <option value="e-commerce / vente en ligne">e-commerce / vente en ligne</option>
+                                
+                                    <option value="creation site web et application">creation site web et application</option>
+                                
+                                    <option value="programmation">programmation</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-md-2"><label class="form-label">Duree</label><input class="form-control" name="duration" value="2 jours" required=""></div>
+                        <div class="col-md-1"><label class="form-label">Cout</label><input class="form-control" name="cost" value="120000" required=""></div>
+                        <div class="col-md-1"><label class="form-label">Places</label><input class="form-control" name="capacity" value="25" required=""></div>
+                        <div class="col-md-3"><label class="form-label">Formateur</label><select class="form-select" name="trainer"><option value="Formateur Demo">Formateur Demo</option></select></div>
+                        <div class="col-md-3"><button class="btn btn-primary w-100">Creer / Mettre a jour formation</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card panel mb-3">
+                <div class="card-header">Planification des sessions</div>
+                <div class="card-body">
+                    <form method="post" action="http://127.0.0.1:5000/admin/sessions/create" class="row g-2 align-items-end">
+                        <div class="col-md-3"><label class="form-label">Formation</label><select class="form-select" name="training_title"><option value="formation digitales">formation digitales</option><option value="espace Co-working">espace Co-working</option><option value="bureaux privatisables">bureaux privatisables</option></select></div>
+                        <div class="col-md-2"><label class="form-label">Date</label><input type="date" class="form-control" name="date" value="2026-04-20" required=""></div>
+                        <div class="col-md-2"><label class="form-label">Heure</label><input class="form-control" name="time" value="09:00" required=""></div>
+                        <div class="col-md-2"><label class="form-label">Salle</label><input class="form-control" name="room" value="Salle A" required=""></div>
+                        <div class="col-md-2"><label class="form-label">Formateur</label><select class="form-select" name="trainer"><option value="Formateur Demo">Formateur Demo</option></select></div>
+                        <div class="col-md-1"><button class="btn btn-primary w-100">Planifier</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card panel mb-3">
+                <div class="card-header">Validation des inscriptions (Selection par Admin)</div>
+                <div class="card-body">
+                    <div class="tiny mb-2">Resultats filtres: 0 inscription(s)</div>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead><tr><th>ID</th><th>User</th><th>Role</th><th>Formation</th><th>Description</th><th>Statut</th><th>Paiement</th><th>Story</th><th>Criteria</th><th>Actions</th></tr></thead>
+                            <tbody>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+
+    
+
+    
+</main>
+
+<script>
+    const trainingData = {"bureaux privatisables": ["pour organiser des reunions dans les meilleures conditions"], "espace Co-working": ["espace convivial pour les entrepreneurs"], "formation digitales": ["marketing digital", "e-commerce / vente en ligne", "creation site web et application", "programmation"]};
+    function syncDescriptions() {
+        const titleElement = document.getElementById("training-title-select");
+        const descriptionSelect = document.getElementById("training-description-select");
+        if (!titleElement || !descriptionSelect) return;
+        const values = trainingData[titleElement.value] || [];
+        descriptionSelect.innerHTML = "";
+        values.forEach((value) => {
+            const opt = document.createElement("option");
+            opt.value = value;
+            opt.textContent = value;
+            descriptionSelect.appendChild(opt);
+        });
+    }
+    function syncLearnerDescriptions() {
+        const titleElement = document.getElementById("learner-training-title");
+        const descriptionSelect = document.getElementById("learner-training-description");
+        if (!titleElement || !descriptionSelect) return;
+        const values = trainingData[titleElement.value] || [];
+        descriptionSelect.innerHTML = "";
+        values.forEach((value) => {
+            const opt = document.createElement("option");
+            opt.value = value;
+            opt.textContent = value;
+            descriptionSelect.appendChild(opt);
+        });
+    }
+</script>
+<script src="./GO INNOVATION _ Inscriptions Formations_files/bootstrap.bundle.min.js.download"></script>
+
+</body></html>
