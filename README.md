@@ -54,7 +54,7 @@ Permet :
 changer automatiquement les options selon la formation choisie
 Exemple :
 Choix "formation digitales"
-➡ affiche :
+affiche :
 marketing digital
 e-commerce
 création site web
@@ -79,7 +79,7 @@ HTML
 Python
 @app.route('/login', methods=['POST'])
 def login():
-🗄️ 4. Base de données utilisée
+ 4. Base de données utilisée
 Le site mentionne :
 HTML
 SQLite Persistante
